@@ -1,0 +1,1943 @@
+<!doctype html>
+<html lang="ku-Arab">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <style>
+        body {
+            margin: 0
+        }
+
+        img {
+            max-width: 100%
+        }
+
+        [hidden] {
+            display: none !important
+        }
+    </style>
+    <title>Zakho Private Institute Nexus</title>
+    <meta name="claude:search"
+        content="Demo site for ZPIN, Zakho Private Institute. A question assistant in Badini Kurdish, Arabic and English and a sample student login with invented data. Phone app style, teal and gold.">
+    <meta name="claude:viewport-fit-sides" content="cover">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700&family=Noto+Sans+Arabic:wght@400;600&family=Inter:wght@400;600&display=swap">
+    <style>
+        /* app shell: navy hero, three screens (home, ask, account), bottom tab bar */
+        :root {
+            --bg: #f4f5fb;
+            --card: #fff;
+            --fg: #141a3a;
+            --mut: #626a8c;
+            --brand: #27348b;
+            --on: #fff;
+            --gold: #f2b134;
+            --ink: #141a3a;
+            --line: #e2e5f2;
+            --h1: #111a55;
+            --h2: #34409e;
+            --shadow: 0 8px 24px #1b256014
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme=light]) {
+                --bg: #0b0e1f;
+                --card: #151a35;
+                --fg: #eceefb;
+                --mut: #9aa1c4;
+                --brand: #8c9bff;
+                --on: #0b0e1f;
+                --line: #272d52;
+                --h1: #161d52;
+                --h2: #2b357d;
+                --shadow: none;
+                color-scheme: dark
+            }
+        }
+
+        :root[data-theme=dark] {
+            --bg: #0b0e1f;
+            --card: #151a35;
+            --fg: #eceefb;
+            --mut: #9aa1c4;
+            --brand: #8c9bff;
+            --on: #0b0e1f;
+            --line: #272d52;
+            --h1: #161d52;
+            --h2: #2b357d;
+            --shadow: none;
+            color-scheme: dark
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--fg);
+            font: 15px/1.8 Inter, "Noto Sans Arabic", sans-serif
+        }
+
+        .wrap {
+            max-width: 600px;
+            margin: auto;
+            padding-block: 12px 96px;
+            padding-left: max(16px, env(safe-area-inset-left, 0px));
+            padding-right: max(16px, env(safe-area-inset-right, 0px))
+        }
+
+        h2 {
+            font: 700 17px "Noto Kufi Arabic", Inter, sans-serif;
+            margin: 22px 0 10px
+        }
+
+        .hero {
+            background: linear-gradient(140deg, var(--h1), var(--h2));
+            color: #fff;
+            border-radius: 24px;
+            padding: 18px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border: 28px solid #f2b13426;
+            border-radius: 50%;
+            inset-inline-end: -60px;
+            bottom: -80px
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .logo {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            background: var(--gold);
+            color: var(--ink);
+            display: grid;
+            place-items: center;
+            font: 700 22px Inter
+        }
+
+        #langs {
+            display: flex;
+            background: #ffffff1f;
+            border-radius: 99px;
+            padding: 3px
+        }
+
+        #langs button {
+            border: 0;
+            background: none;
+            color: #fff;
+            padding: 3px 11px;
+            border-radius: 99px;
+            font-size: 13px;
+            box-shadow: none
+        }
+
+        #langs button[aria-pressed=true] {
+            background: #fff;
+            color: var(--ink)
+        }
+
+        h1 {
+            font: 700 34px/1.3 Inter;
+            margin: 18px 0 0;
+            letter-spacing: .04em
+        }
+
+        .sub {
+            margin: 0;
+            opacity: .9
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px
+        }
+
+        button,
+        input {
+            font: inherit;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--fg);
+            padding: 10px 16px
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        .go {
+            background: var(--brand);
+            color: var(--on);
+            border-color: var(--brand);
+            font-weight: 600
+        }
+
+        button:focus-visible,
+        input:focus-visible {
+            outline: 3px solid var(--gold)
+        }
+
+        input {
+            flex: 1;
+            min-width: 0
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px
+        }
+
+        .tile {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 14px;
+            box-shadow: var(--shadow);
+            text-align: start;
+            min-width: 0
+        }
+
+        .tile b {
+            display: block;
+            font: 700 26px/1.3 Inter;
+            color: var(--brand)
+        }
+
+        .tile span {
+            color: var(--mut);
+            font-size: 13px
+        }
+
+        .dep svg {
+            width: 30px;
+            height: 30px;
+            fill: none;
+            stroke: var(--brand);
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        .dep div {
+            font-weight: 600
+        }
+
+        .cta {
+            width: 100%;
+            margin-top: 14px;
+            padding: 14px;
+            background: var(--gold);
+            color: var(--ink);
+            border: 0;
+            font-weight: 700
+        }
+
+        #log {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            height: 42vh;
+            overflow-y: auto;
+            margin: 16px 0 12px
+        }
+
+        .m {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            border-end-start-radius: 4px;
+            padding: 10px 14px;
+            align-self: flex-start;
+            max-width: 88%
+        }
+
+        .m.u {
+            align-self: flex-end;
+            background: var(--brand);
+            color: var(--on);
+            border-color: var(--brand);
+            border-end-start-radius: 18px;
+            border-end-end-radius: 4px
+        }
+
+        #chips {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            margin-top: 4px
+        }
+
+        #chips button {
+            flex: none;
+            font-size: 13px;
+            border-radius: 99px;
+            white-space: nowrap
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: var(--shadow)
+        }
+
+        dl {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 8px 18px;
+            margin: 0
+        }
+
+        dt {
+            color: var(--mut)
+        }
+
+        dd {
+            margin: 0;
+            font-weight: 600
+        }
+
+        .note {
+            color: var(--mut);
+            font-size: 13px
+        }
+
+        nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--card);
+            border-top: 1px solid var(--line);
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px))
+        }
+
+        nav button {
+            flex: 1;
+            max-width: 190px;
+            border: 0;
+            background: none;
+            color: var(--mut);
+            padding: 8px 4px
+        }
+
+        nav button[aria-pressed=true] {
+            background: var(--brand);
+            color: var(--on)
+        }
+
+        .hero {
+            background: linear-gradient(180deg, #0b1140b3, #0b114033 45%, #0b1140e6), url("building.jpg") center/cover;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column
+        }
+
+        .hero::after {
+            display: none
+        }
+
+        .hero h1 {
+            margin-top: auto;
+            text-shadow: 0 2px 8px #000a
+        }
+
+        .hero .sub {
+            text-shadow: 0 2px 8px #000a;
+            font-weight: 600
+        }
+
+        .dep {
+            padding: 14px
+        }
+
+        #dinfo {
+            scroll-margin-bottom: 90px
+        }
+
+        .tel {
+            display: block;
+            font: 600 20px/2.2 Inter, sans-serif;
+            color: var(--brand);
+            text-decoration: none;
+            text-align: center;
+            user-select: all
+        }
+
+        button.tel {
+            width: 100%;
+            border: 0;
+            background: none;
+            box-shadow: none;
+            cursor: pointer
+        }
+
+        .opts+.tel {
+            border-top: 1px solid var(--line);
+            border-radius: 0
+        }
+
+        .opts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding-bottom: 12px
+        }
+
+        .opts a {
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px;
+            border-radius: 14px;
+            background: var(--brand);
+            color: var(--on)
+        }
+
+        .opts a.wa {
+            background: #0f7a45;
+            color: #fff
+        }
+
+        .ig {
+            display: block;
+            text-align: center;
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 14px;
+            background: #b0246a;
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none
+        }
+
+        .hero {
+            background: none;
+            padding: 0;
+            min-height: 0;
+            border-radius: 0;
+            overflow: visible;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            color: var(--fg)
+        }
+
+        .hero #langs {
+            background: var(--card);
+            border: 1px solid var(--line)
+        }
+
+        .hero #langs button {
+            color: var(--fg)
+        }
+
+        .hero #langs button[aria-pressed=true] {
+            background: var(--brand);
+            color: var(--on)
+        }
+
+        #flyer {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 24px
+        }
+
+        #flyer {
+            border-radius: 0;
+            width: calc(100% + 32px);
+            max-width: none;
+            margin-top: -4px;
+            -webkit-mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 80%, transparent), linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+            -webkit-mask-composite: source-in;
+            mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 80%, transparent), linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+            mask-composite: intersect
+        }
+
+        :root,
+        :root:not([data-theme="light"]),
+        :root[data-theme="dark"] {
+            --bg: #fff;
+            --card: #fff;
+            --fg: #1a1d29;
+            --mut: #6b7080;
+            --brand: #1f2440;
+            --on: #fff;
+            --gold: #ee9228;
+            --ink: #1a1d29;
+            --line: #efe9e2;
+            --shadow: 0 6px 22px #5a3a1012;
+            color-scheme: light
+        }
+
+        #flyer {
+            width: calc(100% + 32px);
+            max-width: none;
+            border-radius: 0;
+            margin-top: 0;
+            -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent);
+            mask-image: linear-gradient(to bottom, #000 90%, transparent);
+            -webkit-mask-composite: source-over;
+            mask-composite: add
+        }
+
+        .hero #langs {
+            background: #fff;
+            border-color: var(--line)
+        }
+
+        .hero #langs button[aria-pressed=true] {
+            background: var(--gold);
+            color: var(--ink)
+        }
+
+        .cta {
+            border-radius: 99px;
+            box-shadow: 0 10px 24px #ee922840
+        }
+
+        h2 {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        h2::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            transform: rotate(45deg)
+        }
+
+        .dep svg {
+            stroke: var(--gold)
+        }
+
+        .tile b {
+            color: var(--gold)
+        }
+
+        nav button[aria-pressed=true] {
+            border-radius: 99px
+        }
+
+        .dep {
+            padding: 0 !important;
+            overflow: hidden;
+            border-radius: 22px !important;
+            text-align: start;
+            box-shadow: 0 10px 26px #1f244022 !important;
+            border: 0 !important
+        }
+
+        .dep .pic svg {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4/3;
+            height: auto;
+            transition: transform .3s
+        }
+
+        .dep:hover .pic svg {
+            transform: scale(1.05)
+        }
+
+        .dep .pic {
+            display: block;
+            overflow: hidden
+        }
+
+        .dep div[id] {
+            padding: 8px 12px 0;
+            font: 700 16px/1.6 "Noto Kufi Arabic", Inter, sans-serif
+        }
+
+        .dep .more {
+            display: block;
+            padding: 0 12px 10px;
+            color: #a45a06;
+            font-size: 12px;
+            font-weight: 600
+        }
+
+        .dep:active {
+            transform: scale(.97)
+        }
+
+        #dview {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            background: var(--bg);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        #dview .in {
+            max-width: 600px;
+            margin: auto
+        }
+
+        #dart svg {
+            display: block;
+            width: 100%;
+            height: auto
+        }
+
+        #dback {
+            position: fixed;
+            top: calc(env(safe-area-inset-top, 0px) + 10px);
+            inset-inline-start: max(12px, env(safe-area-inset-left, 0px));
+            border-radius: 99px;
+            padding: 6px 16px;
+            font-weight: 600;
+            box-shadow: 0 4px 14px #0003;
+            z-index: 21
+        }
+
+        #dbody {
+            background: var(--bg);
+            border-radius: 26px 26px 0 0;
+            margin-top: -22px;
+            position: relative;
+            padding: 20px max(18px, env(safe-area-inset-right, 0px)) calc(32px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px))
+        }
+
+        #dbody h2.dtitle {
+            font-size: 24px;
+            margin: 0 0 6px
+        }
+
+        #dbody h3 {
+            font: 700 16px "Noto Kufi Arabic", Inter, sans-serif;
+            margin: 22px 0 8px;
+            color: var(--brand)
+        }
+
+        #dbody p {
+            margin: 0 0 8px
+        }
+
+        .badge {
+            display: inline-block;
+            background: #fdf0dd;
+            color: #8a4b05;
+            border-radius: 99px;
+            padding: 3px 14px;
+            font-size: 13px;
+            font-weight: 600
+        }
+
+        #dbody ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 8px
+        }
+
+        #dbody .learn li {
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 10px 14px;
+            box-shadow: var(--shadow)
+        }
+
+        #dbody .learn li::before,
+        #dbody .jobs li::before {
+            content: "";
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            background: var(--gold);
+            transform: rotate(45deg);
+            margin-inline-end: 10px
+        }
+
+        #dbody .chips {
+            display: flex;
+            flex-wrap: wrap
+        }
+
+        #dbody .chips li {
+            background: var(--brand);
+            color: var(--on);
+            border-radius: 99px;
+            padding: 4px 14px;
+            font-size: 13px
+        }
+
+        .wide {
+            width: 100%;
+            margin-top: 14px;
+            border-radius: 99px;
+            padding: 13px
+        }
+
+        .ig.map {
+            background: #1f2440
+        }
+
+        .loc {
+            margin-top: 26px;
+            border-radius: 28px;
+            padding: 14px;
+            background: linear-gradient(160deg, #1f2440, #2d3566);
+            color: #fff;
+            box-shadow: 0 16px 36px #1f244040
+        }
+
+        .loc h2 {
+            margin: 2px 4px 12px;
+            font-size: 19px
+        }
+
+        .vid {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #000
+        }
+
+        .vid video {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover
+        }
+
+        #play {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            border: 0;
+            border-radius: 0;
+            background: linear-gradient(#0000, #0006);
+            display: grid;
+            place-items: center
+        }
+
+        #play span {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: #ee9228;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 0 0 10px #ffffff40
+        }
+
+        #play svg {
+            width: 28px;
+            height: 28px;
+            fill: #fff;
+            margin-left: 4px
+        }
+
+        .acts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px
+        }
+
+        .acts a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 14px 8px;
+            border-radius: 18px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            text-align: center;
+            min-width: 0
+        }
+
+        .acts svg {
+            width: 28px;
+            height: 28px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linejoin: round
+        }
+
+        .acts .map {
+            background: #ee9228;
+            color: #1a1d29
+        }
+
+        .acts .ig {
+            background: linear-gradient(135deg, #5b3bd1, #d0306f, #f08a3c)
+        }
+
+        .acts bdi {
+            font-weight: 400;
+            font-size: 12px;
+            overflow-wrap: anywhere
+        }
+
+        .acts a.ig {
+            margin: 0;
+            display: flex
+        }
+
+        .loc {
+            background: #fff;
+            color: var(--fg);
+            box-shadow: none;
+            border: 1px solid #e3e5ea;
+            border-radius: 14px;
+            padding: 0;
+            overflow: hidden
+        }
+
+        .loc h2 {
+            margin: 0;
+            padding: 12px 16px;
+            font-size: 16px;
+            border-bottom: 1px solid #e3e5ea
+        }
+
+        .loc h2::before {
+            display: none
+        }
+
+        .vid {
+            border-radius: 0
+        }
+
+        #play {
+            background: #0003
+        }
+
+        #play span {
+            width: 54px;
+            height: 54px;
+            background: #fffffff0;
+            box-shadow: none
+        }
+
+        #play svg {
+            width: 22px;
+            height: 22px;
+            fill: #1f2440
+        }
+
+        .acts {
+            display: block;
+            margin: 0
+        }
+
+        .acts a,
+        .acts a.map,
+        .acts a.ig {
+            flex-direction: row;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: 0;
+            background: #fff;
+            color: var(--fg);
+            border-top: 1px solid #e3e5ea;
+            text-align: start;
+            font-size: 14px
+        }
+
+        .acts svg {
+            width: 20px;
+            height: 20px;
+            flex: none;
+            color: #1f2440
+        }
+
+        .acts bdi {
+            margin-inline-start: auto;
+            color: var(--mut)
+        }
+
+        .loc {
+            background: #fff;
+            color: var(--fg);
+            border: 0;
+            border-radius: 18px;
+            padding: 10px;
+            overflow: visible;
+            box-shadow: 0 8px 24px #1f24401c
+        }
+
+        .loc h2 {
+            border: 0;
+            padding: 4px 6px 10px
+        }
+
+        .vid {
+            border-radius: 12px
+        }
+
+        .acts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 10px
+        }
+
+        .acts a,
+        .acts a.map,
+        .acts a.ig,
+        .acts button {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            margin: 0;
+            padding: 12px 4px;
+            border: 0;
+            border-radius: 14px;
+            background: #f4f5f8;
+            color: var(--fg);
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            min-width: 0
+        }
+
+        .acts .em {
+            font-size: 26px;
+            line-height: 32px
+        }
+
+        .acts svg.logo-ig {
+            width: 32px;
+            height: 32px;
+            stroke: none
+        }
+
+        .reg {
+            display: grid;
+            gap: 10px
+        }
+
+        .num {
+            background: #fff;
+            border-radius: 18px;
+            padding: 12px;
+            box-shadow: 0 8px 24px #1f24401c
+        }
+
+        .num .tel {
+            font: 700 22px/1.6 Inter, sans-serif;
+            color: var(--fg);
+            text-align: center;
+            letter-spacing: .04em;
+            user-select: all;
+            padding: 0 0 10px;
+            margin: 0
+        }
+
+        .num .opts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            padding: 0
+        }
+
+        .num .opts a,
+        .num .opts a.wa {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            border-radius: 14px;
+            padding: 11px 6px;
+            background: #f4f5f8;
+            color: var(--fg);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            min-width: 0
+        }
+
+        .num .opts i {
+            font-style: normal;
+            font-size: 20px
+        }
+
+        .num .opts svg {
+            width: 22px;
+            height: 22px;
+            fill: #25d366
+        }
+
+        .num .opts[hidden] {
+            display: none
+        }
+
+        .num button.tel {
+            width: 100%;
+            border: 0;
+            background: none;
+            box-shadow: none;
+            padding: 4px 0;
+            cursor: pointer
+        }
+
+        .num button.tel[aria-expanded="true"] {
+            padding-bottom: 10px;
+            color: #a45a06
+        }
+
+        .num button.tel {
+            user-select: text;
+            -webkit-user-select: text
+        }
+
+        #thm {
+            position: absolute;
+            top: calc(env(safe-area-inset-top, 0px) + 8px);
+            left: max(10px, env(safe-area-inset-left, 0px));
+            z-index: 15;
+            width: 42px;
+            height: 42px;
+            padding: 0;
+            border-radius: 50%;
+            font-size: 19px;
+            box-shadow: 0 4px 12px #0003
+        }
+
+        :root.dk {
+            --bg: #0f1220;
+            --card: #1a1f33;
+            --fg: #eef0fa;
+            --mut: #a3a9c2;
+            --brand: #aab4ff;
+            --on: #12162a;
+            --line: #2c3250;
+            --shadow: none;
+            color-scheme: dark
+        }
+
+        :root.dk :is(.hero #langs, .loc, .num, nav, .card, .tile, .dep) {
+            background: var(--card);
+            border-color: var(--line)
+        }
+
+        :root.dk .loc h2 {
+            border-color: var(--line)
+        }
+
+        :root.dk :is(.acts a.map, .acts a.ig, .acts button, .num .opts a, .num .opts a.wa) {
+            background: #252b45;
+            color: var(--fg)
+        }
+
+        :root.dk .badge {
+            background: #3a2c14;
+            color: #ffd08a
+        }
+
+        :root.dk :is(.dep .more, .num button.tel[aria-expanded="true"]) {
+            color: #ffb45c
+        }
+
+        :root.dk #flyer {
+            filter: brightness(.88);
+            border-radius: 18px;
+            width: 100%;
+            -webkit-mask-image: none;
+            mask-image: none
+        }
+
+        .bar {
+            display: flex;
+            direction: ltr;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            width: 100%
+        }
+
+        #thm {
+            position: relative;
+            top: auto;
+            left: auto;
+            width: 76px;
+            height: 38px;
+            flex: none;
+            border-radius: 99px;
+            padding: 0;
+            border: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #8fd0ff, #cfeaff);
+            box-shadow: inset 0 2px 6px #0003;
+            font-size: 0
+        }
+
+        #thm span {
+            position: relative;
+            z-index: 1;
+            width: 38px;
+            text-align: center;
+            font-size: 17px;
+            line-height: 38px
+        }
+
+        #thm::after {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 2px 6px #0004;
+            transition: left .3s
+        }
+
+        :root.dk #thm {
+            background: linear-gradient(135deg, #1b1f4a, #3d2f73)
+        }
+
+        :root.dk #thm::after {
+            left: 41px;
+            background: #f4f1ff
+        }
+
+        #thm,
+        :root.dk #thm {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            justify-content: center;
+            background: #151311;
+            border: 2px solid #34302c;
+            box-shadow: 0 4px 14px #0004
+        }
+
+        #thm::after {
+            display: none
+        }
+
+        #thm svg {
+            width: 38px;
+            height: 38px;
+            transition: transform .4s
+        }
+
+        :root.dk #thm svg {
+            transform: rotate(180deg)
+        }
+
+        .hero .bar {
+            justify-content: center;
+            direction: ltr
+        }
+
+        .bar #langs,
+        .bar #thm,
+        :root.dk .bar #thm {
+            height: 42px;
+            box-sizing: border-box;
+            background: var(--card);
+            border: 1px solid var(--line);
+            box-shadow: 0 4px 14px #1f244014
+        }
+
+        .bar #langs {
+            align-items: center
+        }
+
+        .bar #thm,
+        :root.dk .bar #thm {
+            width: 42px;
+            border-radius: 50%;
+            justify-content: center
+        }
+
+        .bar #thm svg,
+        :root.dk .bar #thm svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: #ee9228;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transform: none
+        }
+
+        .bar #thm .su,
+        :root.dk .bar #thm .mo {
+            display: none
+        }
+
+        :root.dk .bar #thm .su {
+            display: block
+        }
+
+        .dep .pic img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4/3;
+            height: auto;
+            object-fit: cover
+        }
+
+        #dart {
+            padding-top: 58px
+        }
+
+        #dart img {
+            display: block;
+            width: 100%;
+            height: auto
+        }
+
+        html,
+        body {
+            overflow-x: hidden
+        }
+
+        #me {
+            display: grid;
+            gap: 10px
+        }
+
+        .shead b {
+            display: block;
+            font-size: 20px
+        }
+
+        .shead span {
+            color: var(--mut)
+        }
+
+        .sec {
+            background: var(--card);
+            border-radius: 18px;
+            box-shadow: 0 8px 24px #1f24401c;
+            overflow: hidden
+        }
+
+        .sec summary {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px;
+            cursor: pointer;
+            list-style: none;
+            font-weight: 700
+        }
+
+        .sec summary::-webkit-details-marker {
+            display: none
+        }
+
+        .sec summary i {
+            font-style: normal;
+            font-size: 24px
+        }
+
+        .sec summary em {
+            margin-inline-start: auto;
+            font-style: normal;
+            color: #a45a06;
+            font-size: 14px
+        }
+
+        .sec summary::after {
+            content: "＋";
+            color: #ee9228
+        }
+
+        .sec[open] summary::after {
+            content: "－"
+        }
+
+        .sbody {
+            padding: 0 14px 10px
+        }
+
+        .srow {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 9px 0;
+            border-top: 1px solid var(--line)
+        }
+
+        .srow span {
+            color: var(--mut);
+            min-width: 0
+        }
+
+        .sbody progress {
+            width: 100%;
+            height: 10px;
+            accent-color: #ee9228;
+            margin-bottom: 8px
+        }
+
+        :root.dk .sec summary em {
+            color: #ffb45c
+        }
+
+        input,
+        #q,
+        #code,
+        #nm {
+            font-size: 16px
+        }
+
+        .dtop {
+            position: sticky;
+            top: 0;
+            z-index: 3;
+            display: flex;
+            padding: 10px 12px;
+            background: var(--bg)
+        }
+
+        #dback {
+            position: static;
+            background: #1f2440;
+            color: #fff;
+            border: 0;
+            padding: 8px 22px
+        }
+
+        #dart {
+            padding-top: 0
+        }
+
+        #dart:empty+#dbody {
+            margin-top: 0
+        }
+
+        .absb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 14px;
+            border: 0;
+            font-weight: 700;
+            text-align: start
+        }
+
+        .absb i {
+            font-style: normal;
+            font-size: 24px
+        }
+
+        .absb em {
+            margin-inline-start: auto;
+            font-style: normal;
+            color: #a45a06;
+            font-size: 14px
+        }
+
+        .absb::after {
+            content: "‹";
+            color: #ee9228;
+            font-size: 22px
+        }
+
+        [dir=ltr] .absb::after {
+            content: "›"
+        }
+
+        #dbody .alist {
+            margin-top: 18px
+        }
+
+        .alist li {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            background: var(--card);
+            border-radius: 14px;
+            padding: 14px;
+            box-shadow: 0 4px 14px #1f244016
+        }
+
+        .alist b {
+            font-size: 20px;
+            color: #a45a06
+        }
+
+        :root.dk .absb em,
+        :root.dk .alist b {
+            color: #ffb45c
+        }
+
+        .dtop {
+            height: 0;
+            padding: 0;
+            background: none;
+            overflow: visible
+        }
+
+        #dback {
+            margin: 12px;
+            align-self: flex-start;
+            box-shadow: 0 4px 14px #0007;
+            background: #1f2440e6
+        }
+
+        #dart:empty+#dbody {
+            padding-top: 72px
+        }
+
+        button.sec.absb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 16px 14px;
+            border: 0;
+            border-radius: 18px;
+            background: var(--card);
+            color: inherit;
+            font: inherit;
+            font-weight: 700;
+            text-align: start;
+            cursor: pointer
+        }
+
+        .pgback {
+            align-self: flex-start;
+            border: 0;
+            border-radius: 99px;
+            padding: 10px 18px;
+            background: #1f2440;
+            color: #fff;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        :root.dk .pgback {
+            background: #ee9228;
+            color: #1f2440
+        }
+
+        .pgwho {
+            margin: 0;
+            opacity: .7
+        }
+
+        .card.sbody {
+            padding: 6px 14px 14px
+        }
+
+        .gwrap {
+            padding: 6px;
+            overflow-x: auto
+        }
+
+        .gtab {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            text-align: center
+        }
+
+        .gtab th,
+        .gtab td {
+            padding: 11px 3px;
+            border-bottom: 1px solid #8883
+        }
+
+        .gtab tbody tr:last-child>* {
+            border-bottom: 0
+        }
+
+        .gtab thead th {
+            font-size: 11px;
+            vertical-align: bottom
+        }
+
+        .gtab small {
+            display: block;
+            color: #a45a06;
+            font-size: 11px
+        }
+
+        :root.dk .gtab small {
+            color: #ffb45c
+        }
+
+        .gtab tbody th {
+            text-align: start;
+            font-weight: 700;
+            padding-inline-start: 8px
+        }
+
+        .gtab td:last-child {
+            font-weight: 800;
+            font-size: 15px
+        }
+
+        .pgback {
+            justify-self: start;
+            margin-top: 10px
+        }
+
+        .card.sbody>.srow:first-child {
+            border-top: 0
+        }
+
+        .atab {
+            font-size: 15px
+        }
+
+        .gtab.atab th,
+        .gtab.atab td {
+            width: 50%;
+            padding: 13px 8px;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 600
+        }
+
+        .gtab.atab thead th {
+            color: #a45a06;
+            font-weight: 800
+        }
+
+        .gtab.atab tfoot>tr>* {
+            border-top: 2px solid #ee9228;
+            border-bottom: 0;
+            font-weight: 800;
+            font-size: 17px
+        }
+
+        .gtab.atab tbody tr:last-child>* {
+            border-bottom: 0
+        }
+
+        :root.dk .gtab.atab thead th {
+            color: #ffb45c
+        }
+
+        .stat {
+            cursor: pointer
+        }
+
+        .stat:active {
+            transform: scale(.97)
+        }
+
+        .stat .more {
+            display: block;
+            color: #a45a06;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 4px
+        }
+
+        :root.dk .stat .more {
+            color: #ffb45c
+        }
+
+        .stp {
+            display: grid;
+            gap: 10px
+        }
+
+        .stp:empty {
+            display: none
+        }
+
+        .strow {
+            align-items: baseline
+        }
+
+        .strow span {
+            flex: none
+        }
+
+        .strow b {
+            text-align: end;
+            min-width: 0
+        }
+    </style>
+</head>
+
+<body>
+    <main class="wrap">
+        <header class="hero">
+            <div class="bar"><button type="button" id="thm" role="switch"><svg class="mo" viewBox="0 0 24 24"
+                        aria-hidden="true">
+                        <path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z" />
+                    </svg><svg class="su" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4.500" />
+                        <path
+                            d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.800 1.800M17.200 17.200L19 19M5 19l1.800-1.800M17.200 6.800L19 5" />
+                    </svg></button>
+                <div id="langs" dir="rtl"><button data-l="ku">بادینی</button><button data-l="ar">العربية</button><button
+                        data-l="en">English</button></div>
+            </div><img id="flyer" src="flyer.jpg" width="772" height="780" alt="پەیمانگەها زاخۆ - ZPIN">
+            <p id="sub" hidden></p>
+        </header>
+        <section id="home"><button class="cta" id="cta"></button>
+            <h2 id="hd"></h2>
+            <div class="grid"><button type="button" class="tile dep" aria-haspopup="dialog"><span class="pic"></span>
+                    <div id="d0"></div><span class="more"></span>
+                </button><button type="button" class="tile dep" aria-haspopup="dialog"><span class="pic"></span>
+                    <div id="d1"></div><span class="more"></span>
+                </button><button type="button" class="tile dep" aria-haspopup="dialog"><span class="pic"></span>
+                    <div id="d2"></div><span class="more"></span>
+                </button><button type="button" class="tile dep" aria-haspopup="dialog"><span class="pic"></span>
+                    <div id="d3"></div><span class="more"></span>
+                </button></div>
+            <h2 id="hr"></h2>
+            <div class="reg">
+                <div class="num"><button type="button" class="tel" dir="ltr" aria-expanded="false">0750 683
+                        4545</button>
+                    <div class="opts" hidden><a class="call" href="tel:+9647506834545"><i
+                                aria-hidden="true">📞</i><span></span></a><a class="wa"
+                            href="https://wa.me/9647506834545" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"
+                                aria-hidden="true">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                            </svg><span></span></a></div>
+                </div>
+                <div class="num"><button type="button" class="tel" dir="ltr" aria-expanded="false">0750 682
+                        4545</button>
+                    <div class="opts" hidden><a class="call" href="tel:+9647506824545"><i
+                                aria-hidden="true">📞</i><span></span></a><a class="wa"
+                            href="https://wa.me/9647506824545" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"
+                                aria-hidden="true">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                            </svg><span></span></a></div>
+                </div>
+            </div>
+            <div class="loc">
+                <h2 id="hl"></h2>
+                <div class="vid"><video playsinline preload="none" poster="cover.jpg" src="location.mp4"></video><button
+                        type="button" id="play" aria-label="Play"><span><svg viewBox="0 0 24 24">
+                                <path d="M7 4l13 8-13 8z" />
+                            </svg></span></button></div>
+                <div class="acts"><a class="map" href="https://maps.app.goo.gl/tcbSji7Ks49o7bmeA" target="_blank"
+                        rel="noopener"><span class="em" aria-hidden="true">📍</span><span id="mapt"></span></a><a
+                        class="ig" href="https://www.instagram.com/zakho.institute/" target="_blank" rel="noopener"><svg
+                            class="logo-ig" viewBox="0 0 24 24" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="igg" x1="0" y1="1" x2="1" y2="0">
+                                    <stop offset="0" stop-color="#feda75" />
+                                    <stop offset=".25" stop-color="#fa7e1e" />
+                                    <stop offset=".5" stop-color="#d62976" />
+                                    <stop offset=".75" stop-color="#962fbf" />
+                                    <stop offset="1" stop-color="#4f5bd5" />
+                                </linearGradient>
+                            </defs>
+                            <path fill="url(#igg)"
+                                d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" />
+                        </svg><span id="igt"></span></a><button type="button" id="telb"><span class="em"
+                            aria-hidden="true">📞</span><span id="telt"></span></button></div>
+            </div>
+            <h2 id="hs"></h2>
+            <div class="grid">
+                <div class="tile"><b>4</b><span id="s0"></span></div>
+                <div class="tile"><b>5</b><span id="s1"></span></div>
+                <div class="tile"><b>2019</b><span id="s2"></span></div>
+                <div class="tile"><b>180</b><span id="s3"></span></div>
+            </div>
+        </section>
+        <section id="chat" hidden>
+            <div id="log" aria-live="polite"></div>
+            <div id="chips"></div>
+            <form class="row" id="f"><input id="q" autocomplete="off"><button class="go" id="send"></button></form>
+        </section>
+        <section id="stu" hidden>
+            <h2 id="t2h"></h2>
+            <form class="row" id="lf"><input id="nm" autocomplete="off" style="flex-basis:100%"><input id="code"
+                    type="password" autocomplete="off" inputmode="numeric"><button class="go" id="enter"></button>
+            </form>
+            <p class="note" id="hint"></p>
+            <div id="me" class="card" hidden></div>
+        </section>
+        <div id="dview" role="dialog" aria-modal="true" aria-labelledby="dbody" hidden>
+            <div class="dtop"><button type="button" id="dback"></button></div>
+            <div class="in">
+                <div id="dart"></div>
+                <div id="dbody"></div>
+            </div>
+        </div>
+        <nav><button id="t0"></button><button id="t1"></button><button id="t2"></button></nav>
+    </main>
+    <script src="qa_data.js"></script>
+    <script>
+        const UI = {
+            ku: { dir: 'rtl', sub: 'پەیمانگەها زاخۆ یا نەحکومی', t1: 'پرسیار بکە', t2: 'هەژمارا قوتابی', send: 'فرێکە', ph: 'پرسیارا خۆ بنڤیسە…', hi: 'سلاڤ! پرسیارەکێ بنڤیسە یان ژ خوارێ هەلبژێرە.', no: 'من بەرسڤا ڤێ پرسیارێ نینە. ژ خوارێ پرسیارەکێ هەلبژێرە یان پەیوەندیێ ب رێڤەبەرێ تۆمارێ بکە.', code: 'ژمارا نهێنی', enter: 'چوونە ژوور', out: 'دەرکەتن', bad: 'ناڤ یان ژمارا نهێنی خەلەتە.', hint: 'نموونە: زانیاری نەراستن. ژمارێن تاقیکرنێ: ئازاد / 111111 یان شیرین / 222222', f: ['ناڤ', 'بەش', 'غیاب', 'کۆمێ قستی', 'پارێ دایی', 'پارێ مایی'], cur: 'دینار', depts: ['کۆمپیوتەر', 'ژمێریاری'], pay: ['هاتیە دان', 'مایە'], names: ['قوتابی نموونە ١', 'قوتابی نموونە ٢'] },
+            ar: { dir: 'rtl', sub: 'معهد زاخو الأهلي', t1: 'اسأل', t2: 'حساب الطالب', send: 'إرسال', ph: 'اكتب سؤالك…', hi: 'أهلاً! اكتب سؤالك أو اختر من الأسفل.', no: 'ليس لدي جواب لهذا السؤال. اختر سؤالاً من الأسفل أو تواصل مع مسؤول التسجيل.', code: 'الرقم السري', enter: 'دخول', out: 'خروج', bad: 'الاسم أو الرقم السري غير صحيح.', hint: 'نموذج تجريبي ببيانات غير حقيقية. أرقام التجربة: ئازاد / 111111 أو شیرین / 222222', f: ['الاسم', 'القسم', 'الغياب', 'القسط الكلي', 'المدفوع', 'المتبقي'], cur: 'دينار', depts: ['الحاسوب', 'المحاسبة'], pay: ['مدفوع', 'متبقٍّ'], names: ['طالب تجريبي ١', 'طالب تجريبي ٢'] },
+            en: { dir: 'ltr', sub: 'Zakho Private Institute', t1: 'Ask', t2: 'Student account', send: 'Send', ph: 'Type your question…', hi: 'Hello! Type a question or pick one below.', no: "I don't have an answer to that. Pick a question below or contact the registration office.", code: 'Secret number', enter: 'Log in', out: 'Log out', bad: 'Wrong name or secret number.', hint: 'Demo with invented data. Test numbers: ئازاد / 111111 or شیرین / 222222', f: ['Name', 'Department', 'Absences', 'Total fee', 'Paid', 'Remaining'], cur: 'IQD', depts: ['Computer', 'Accounting'], pay: ['Paid', 'Outstanding'], names: ['Sample student 1', 'Sample student 2'] }
+        };
+        /* [keywords, [ku q, ku a], [ar q, ar a], [en q, en a]] */
+        const QA = [
+            ['جهێ دکەڤیتە کیڤە ناڤنیشان موقع اين أين يقع location where address', ['پەیمانگەهە دکەڤیتە کیڤە؟', 'ل زاخۆیە. ڤیدیۆ ڕێکا جهێ نوی نیشا ددەت، ژ ئوڤەرپاسێ و جادا نیو زاخۆ.'], ['أين يقع المعهد؟', 'في زاخو. يوضح الفيديو الطريق إلى الموقع الجديد، مروراً بالأوفرباس وشارع زاخو الجديدة.'], ['Where is the institute?', 'In Zakho. The video shows the way to the new site, past the overpass and the New Zakho road.']],
+            ['بەشێن بەش اقسام أقسام قسم departments department majors', ['چەند بەش هەنە؟', 'چوار بەش هەنە: کۆمپیوتەر، کارگێری، ژمێریاری، و نەفت و گاز.'], ['ما هي الأقسام؟', 'أربعة أقسام: الحاسوب، الإدارة، المحاسبة، والنفط والغاز.'], ['Which departments are there?', 'Four: Computer, Administration, Accounting, and Oil and Gas.']],
+            ['باوەڕنامە شهادة certificate diploma degree', ['چ باوەڕنامە وەردگرم؟', 'باوەڕناما دبلۆمێ، باوەڕپێکری ژ لایێ وەزارەتا پەروەردێ یا حکومەتا هەرێما کوردستانێ ڤە.'], ['ما هي الشهادة؟', 'شهادة دبلوم معترف بها من وزارة التربية في حكومة إقليم كوردستان.'], ['What certificate do I get?', 'A diploma recognised by the Ministry of Education of the Kurdistan Regional Government.']],
+            ['داشکاندن تخفيض خصم خصومات discount', ['داشکاندن بۆ کێ هەیە؟', 'زاروکێن ماموستایان، ئاوارە، پێشمەرگە، ئاسایش، پۆلیس، فەرمانبەرێن میری، ژمێریارێن کۆمپانیان، خۆدان پێدڤیێن تایبەت، ئێکەمێن پشک و قۆناغێ، و خۆدان نمرێن بلند.'], ['لمن التخفيضات؟', 'أبناء المعلمين، النازحون، البيشمركة، الأسايش، الشرطة، موظفو الحكومة، محاسبو الشركات، ذوو الاحتياجات الخاصة، الأوائل، وأصحاب المعدلات العالية.'], ['Who gets a discount?', "Teachers' children, displaced students, Peshmerga, Asayish, police, government employees, company accountants, people with special needs, top-ranked students and high scorers."]],
+            ['ماوە چەند سالانە مدة سنوات سنة how long years duration', ['خواندن چەند سالە؟', 'پێنج سالن.'], ['كم سنة الدراسة؟', 'خمس سنوات.'], ['How long is the study?', 'Five years.']],
+            ['دامەزراندن هاتیە تأسس تاسس تأسيس founded established', ['کەنگی هاتیە دامەزراندن؟', 'سالا خواندنێ ٢٠١٩–٢٠٢٠، ب رەزامەندیا وەزارەتا پەروەردێ.'], ['متى تأسس المعهد؟', 'في العام الدراسي 2019–2020 بموافقة وزارة التربية.'], ['When was it founded?', 'In the 2019–2020 academic year, with Ministry of Education approval.']],
+            ['پشتی دەرچوونێ زانکۆ بعد التخرج جامعة after graduation university', ['پشتی دەرچوونێ؟', 'دشێی ل دویڤ مەرجێن وەرگرتنێ ل زانکۆ و پەیمانگەهێن بلند بەردەوام بی.'], ['ماذا بعد التخرج؟', 'يمكن مواصلة الدراسة في الجامعات والمعاهد العليا حسب شروط القبول لكل قسم.'], ['What can I study after graduating?', 'You can continue at universities and higher institutes, subject to admission rules for your department.']],
+            ['پەیوەندی تۆمارێ تەلەفۆن اتصل تواصل هاتف contact phone registrar', ['چەوا پەیوەندیێ بکەم؟', 'سەردانا پەیمانگەهێ بکە، یان پەیوەندیێ ب تۆمارێ بکە: 0750 683 4545 / 0750 682 4545 . ئینستاگرام: @zakho.institute'], ['كيف أتواصل مع التسجيل؟', 'بزيارة المعهد أو اتصل بالتسجيل: 0750 683 4545 / 0750 682 4545 . إنستغرام: @zakho.institute'], ['How do I contact registration?', 'Visit the institute, or call registration: 0750 683 4545 / 0750 682 4545. Instagram: @zakho.institute']],
+            ['چالاکی نشاطات أنشطة انشطة activities trips sports', ['چ چالاکی هەنە؟', 'چالاکیێن زانستی، کەلتووری، وەرزشی و کۆمەلایەتی: کۆنفرانس، ورکشۆپ، فێستیڤال، سمینار و گەشتێن زانستی.'], ['ما هي الأنشطة؟', 'أنشطة علمية وثقافية ورياضية واجتماعية: مؤتمرات وورش ومهرجانات وندوات ورحلات علمية.'], ['What activities are there?', 'Scientific, cultural, sports and social: conferences, workshops, festivals, seminars and study trips.']],
+            ['گەڕ دەرچوونا هاتینە دفعة دفعات خريجين graduates batches', ['چەند گەڕێن دەرچوونێ؟', 'دوو گەڕ: ٢٠٢٣–٢٠٢٤ (٩٧ قوتابی) و ٢٠٢٤–٢٠٢٥ (٨٣ قوتابی).'], ['كم دفعة تخرجت؟', 'دفعتان: 2023–2024 (97 طالباً) و2024–2025 (83 طالباً).'], ['How many classes have graduated?', 'Two: 2023–2024 (97 students) and 2024–2025 (83 students).']],
+            ['بوچی بۆچی هەلبژێرم لماذا اختار why choose', ['بۆچی ڤێ پەیمانگەهێ هەلبژێرم؟', 'ژینگەهەکا سەردەمی، ماموستایێن پسپۆر، چالاکیێن زانستی و کەلتووری، و ئامادەکرن بۆ بازارێ کاری.'], ['لماذا هذا المعهد؟', 'بيئة دراسية حديثة، أساتذة مختصون، أنشطة علمية وثقافية، وإعداد لسوق العمل.'], ['Why choose this institute?', 'A modern environment, specialist teachers, scientific and cultural activities, and preparation for work.']],
+            ['پولا مەرج تۆمار صف التسجيل شروط grade requirement register enroll', ['مەرجێ تۆمارکرنێ چیە؟', 'باوەڕناما پۆلا نەهێ پێدڤیە.'], ['ما شرط التسجيل؟', 'يجب الحصول على شهادة الصف التاسع.'], ['What is needed to register?', 'A Grade 9 certificate.']],
+            ['تەمەن چین عمر أعمار الأعمار age', ['هەمی تەمەنان وەردگرن؟', 'بەلێ، تەمەن مەرج نینە. تنێ باوەڕناما پۆلا نەهێ پێدڤیە.'], ['هل تقبلون كل الأعمار؟', 'نعم، لا يوجد شرط للعمر. المطلوب شهادة الصف التاسع فقط.'], ['Do you accept all ages?', 'Yes, there is no age limit. You only need a Grade 9 certificate.']],
+            ['دەوام سپێدە ئێڤاری دوام صباحي مسائي morning evening shift', ['دەواما سپێدێ هەیە؟', 'بەلێ، بۆ هەر چوار بەشان. دەواما ئێڤاری ژی هەیە: ٤:٠٠ – ٨:٣٠.'], ['هل يوجد دوام صباحي؟', 'نعم للأقسام الأربعة. ويوجد دوام مسائي من 4:00 إلى 8:30.'], ['Is there a morning shift?', 'Yes, for all four departments. There is also an evening shift, 4:00 to 8:30.']],
+            ['وانە بابەت خولەک درس حصة محاضرة دقيقة lesson class minutes', ['وانە چەند دەمە؟', '٤٠ خولەک. وانێن دمج ١ دەمژمێرە.'], ['كم مدة الدرس؟', '40 دقيقة، ودروس الدمج ساعة واحدة.'], ['How long is a lesson?', '40 minutes. Combined (damj) lessons are 1 hour.']]];
+        const STU = { '111111': ['ئازاد', 0, 2, 750000, 500000], '222222': ['شیرین', 1, 0, 900000, 900000] };
+        const ST = { ku: ['نمرە', 'غیابات', 'قست', 'تێکرا'], ar: ['الدرجات', 'الغيابات', 'القسط', 'المعدل'], en: ['Grades', 'Absences', 'Fees', 'Average'] };
+        const SUB = [[['پرۆگرامکرن', 'البرمجة', 'Programming'], ['تۆرێن کۆمپیوتەری', 'شبكات الحاسوب', 'Networks'], ['داتابەیس', 'قواعد البيانات', 'Databases'], ['ئینگلیزی', 'الإنكليزية', 'English']], [['بنەمایێن ژمێریاریێ', 'مبادئ المحاسبة', 'Accounting principles'], ['راپۆرتێن دارایی', 'التقارير المالية', 'Financial reports'], ['بیرکاری', 'الرياضيات', 'Mathematics'], ['ئینگلیزی', 'الإنكليزية', 'English']]];
+        const ABS = { '111111': [['2026-11-09'], ['2026-12-02'], [], []], '222222': [[], [], [], []] };
+        const WD = { ku: ['ئێکشەمبی', 'دووشەمبی', 'سێشەمبی', 'چارشەمبی', 'پێنجشەمبی', 'ئەینی', 'شەمبی'], ar: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'], en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] };
+        const dayTxt = (d, l) => { const [y, m, n] = d.split('-').map(Number); return WD[l][new Date(Date.UTC(y, m - 1, n)).getUTCDay()] + ' \u2066' + n + '/' + m + '/' + y + '\u2069' };
+        const MK = { '111111': [[17, 18, 50], [15, 16, 47], [18, 19, 53], [14, 13, 45]], '222222': [[19, 18, 55], [17, 18, 53], [16, 15, 50], [19, 20, 56]] };
+        let pg = null;
+        const $ = id => document.getElementById(id); let L = 'ku', me = null;
+        const IX = { ku: 1, ar: 2, en: 3 };
+        const norm = s => s.toLowerCase().replace(/[أإآ]/g, 'ا').replace(/[ىيێ]/g, 'ی').replace(/ك/g, 'ک').replace(/ة/g, 'ە').replace(/ڵ/g, 'ل').replace(/ڕ/g, 'ر').replace(/[؟?!.,،()]/g, ' ');
+        const Z = window.ZQA;
+        const NO = { ku: 'هیڤیە پسیارەکا ب پەیمانگەهێ ڤە گرێدایی ژ من بکە.', ar: 'يرجى طرح سؤال يتعلق بالمعهد.', en: 'Please ask a question about the institute.' };
+        const clean = s => norm(s.replace(/هـ/g, 'ە').replace(/[\u200c\u0640\u064B-\u0652]/g, '')).replace(/ھ/g, 'ه').replace(/ۆ/g, 'و').replace(/ڤ/g, 'ف').replace(/[^\p{L}\p{N}+×÷]+/gu, ' ').replace(/(.)\1+/g, '$1').trim();
+        const toks = s => clean(s).split(' ').filter(Boolean);
+        const key = t => [...new Set(t)].sort().join(' ');
+        const set = s => new Set(toks(s));
+        const FILL = set(Z.fill.join(' ') + ' چییە چیە چی ل ب ژ د بو من تە تو کو یان و دا هەیە هەنە دکەت دکەی دەربارەی سەر ئەڤ ئەڤە ئەز کیژە کامەن ژی پەیمانگەە پەیمانگەها پەیمانگەهێ زاخو هەوە zpin');
+        const OFF = set('پیتزا خارن ئایفون سەیارە ترومبیل خانی فیلم ستران گورانی یاری تەپە فوتبول سیاسەت هەلبژارتن دولار زێر ئاوهەوا باران نەخوش دەرمان حەز هەفژین بازار جلک');
+        let MAP = null, VOCAB = null;
+        function build() {
+            if (MAP) return;
+            MAP = new Map(); VOCAB = new Set(FILL);
+            Z.g.forEach((g, i) => g.forEach(q => { const t = toks(q), k = key(t); t.forEach(w => VOCAB.add(w)); if (!MAP.has(k)) MAP.set(k, i); }));
+            // also find each topic by its key words alone
+            Z.g.forEach((g, i) => { const c = g[0] && key(toks(g[0]).filter(w => !FILL.has(w))); if (c && !MAP.has(c)) MAP.set(c, i); });
+        }
+        // one wrong, missing or extra letter
+        function close(a, b) {
+            if (Math.abs(a.length - b.length) > 1 || Math.min(a.length, b.length) < 4) return false;
+            let i = 0; while (i < a.length && a[i] === b[i]) i++;
+            return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i);
+        }
+        // [topic, word stems that must all be present, in any order]; specific topics come first
+        const RULES = [
+            ['fee', 'کری|پارە|پارەی|پارێ|مەسرەف|قیست|بهای|فیس|kre|pare'],
+            [23, 'داشکان|تخفیض|خصم|dashkan'],
+            [27, 'بەش|قسم|bash', 'کومپیوتەر|کومبیوتەر|حاسب|computer'],
+            [28, 'کارگیر|ادارە|kargeri'], [29, 'ژمیریار|محاسب|jmeryari'], [30, 'نەفت|گاز|غاز|naft'],
+            [18, 'ئیفار|ایفار|مسائی|evar'], [20, 'وانە|دەرس', 'خولەک|دەقیق|دەم'], [19, 'سپید|بەیانیان|دەوام|دوام|dawam'],
+            [21, 'زانکو|جامع|zanko'], [25, 'دەرچو', 'چەند|قوتابی|ژمار'], [21, 'دەرچو'],
+            [17, 'تەمەن|عمر|temen'], [16, 'مەرج|تومار|تسجیل|وەرگرتن|tomar'],
+            [22, 'پەیوەندی|تەلەفون|تلفون|موبایل|ژمارا|واتساپ|اتصال|telefon'],
+            [15, 'باوەرنام|دبلوم|شەهاد|diplom'], [13, 'چەند|ماو|chand', 'سال|sal'], [14, 'دامەزر|فەبو'],
+            [24, 'چالاک|chalak'], [26, 'هەلبژیر'], [12, 'بەش|قسم|bash'],
+            [10, 'کیفە|کیفی|کوفە|جه|ناف|ناونیشان|لوکەیشن|نەخشە|kive|location'],
+        ].map(r => [Z.id[r[0]], r.slice(1).map(x => x.split('|').map(clean))]);
+        const has = (t, stem) => t.some(w => stem.length < 4 ? w.startsWith(stem) && w.length <= stem.length + 3 : w.startsWith(stem) || close(w, stem));
+        const GREET = new Map();
+        Z.greet.forEach(i => Z.g[i].forEach(q => GREET.set(clean(q), i)));
+        function findBadiniAnswer(input) {
+            build();
+            let t = toks(input), hello = null;
+            if (!t.length) return null;
+            const whole = t.join(' ');
+            if (GREET.has(whole)) return Z.a[GREET.get(whole)];
+            // drop a greeting at the start and answer the rest
+            for (let n = Math.min(4, t.length - 1); n > 0; n--) { const h = t.slice(0, n).join(' '); if (GREET.has(h)) { hello = GREET.get(h); t = t.slice(n); break; } }
+            if (t.some(w => [...OFF].some(o => w.startsWith(o) && w.length <= o.length + 3))) return null;
+            t = t.map(w => { if (VOCAB.has(w) || w.length < 4) return w; for (const v of VOCAB) if (close(w, v)) return v; return w; });
+            const core = t.filter(w => !FILL.has(w));
+            let i = MAP.get(key(t));
+            if (i === undefined && core.length) i = MAP.get(key(core));
+            if (i === undefined) {
+                const known = t.filter(w => VOCAB.has(w) || RULES.some(r => r[1].some(g => g.some(s => has([w], s))))).length;
+                if (known / t.length >= 0.5) { const r = RULES.find(r => r[1].every(g => g.some(s => has(t, s)))); if (r) i = r[0]; }
+            }
+            if (i !== undefined) return Z.a[i];
+            return hello === null ? null : Z.a[hello];
+        }
+        function msg(t, u) { const d = document.createElement('div'); d.className = 'm' + (u ? ' u' : ''); d.dir = 'auto'; d.textContent = t; $('log').append(d); $('log').scrollTop = 1e9 }
+        function ask(i, text) { const x = QA[i] ? QA[i][IX[L]] : null; msg(text || x[0], true); msg(x ? x[1] : NO[L]); if (i === 0) { const v = document.querySelector('#home video').cloneNode(); v.style.flex = 'none'; v.controls = true; v.style.width = '100%'; v.style.borderRadius = '16px'; $('log').append(v); v.scrollIntoView({ block: 'nearest' }) } }
+        function find(s) { const w = norm(s).split(/\s+/).filter(x => x.length > 1); let best = -1, top = 0, tie = false; QA.forEach((q, i) => { const keys = new Set(norm(q[0]).split(/\s+/)); const all = new Set(norm(q[1][0] + ' ' + q[2][0] + ' ' + q[3][0]).split(/\s+/)); let n = 0; w.forEach(x => { if (keys.has(x)) n += 3; else if (all.has(x)) n += 1 }); if (n > top) { top = n; best = i; tie = false } else if (n === top) tie = true }); return top >= 3 || (top >= 2 && !tie) ? best : -1 }
+        function card() {
+            const u = UI[L], c = $('me'); c.hidden = !me; c.className = ''; $('lf').hidden = !!me; c.textContent = ''; if (!me) pg = null;
+            [...c.parentNode.children].forEach(x => { if (x !== c && x !== $('lf')) x.style.display = pg === null ? '' : 'none' }); if (!me) return;
+            const s = STU[me], t = ST[L], k = IX[L] - 1, subs = SUB[s[1]], mk = MK[me], num = n => n.toLocaleString('en-US') + ' ' + u.cur;
+            const tot = mk.map(x => x[0] + x[1] + x[2]), avg = Math.round(tot.reduce((a, x) => a + x, 0) / tot.length);
+            const icons = ['📝', '📅', '💰'], sums = [t[3] + ' ' + avg, String(s[2]), num(s[3] - s[4])];
+            const go = v => { const from = pg; pg = v; card(); if (v === null) { window.scrollTo(0, 0); c.querySelectorAll('.absb')[from].focus({ preventScroll: true }) } else { window.scrollTo(0, 0); c.querySelector('.pgback').focus({ preventScroll: true }) } };
+            const rows = (list) => { const b = el('div', '', 'card sbody'); list.forEach(r => { const p = el('div', '', 'srow'); p.append(el('span', r[0]), el('b', String(r[1]))); b.append(p) }); return b };
+            if (pg === null) {
+                const head = el('div', '', 'card shead'); head.append(el('b', s[0]), el('span', u.depts[s[1]])); c.append(head);
+                icons.forEach((ic, v) => { const b = el('button', '', 'sec absb'), i = el('i', ic); b.type = 'button'; i.setAttribute('aria-hidden', 'true'); b.append(i, el('span', t[v]), el('em', sums[v])); b.onclick = () => go(v); c.append(b) });
+                const o = el('button', u.out, 'wide'); o.onclick = () => { me = null; $('code').value = ''; $('nm').value = ''; card() }; c.append(o); return
+            }
+            const back = el('button', (u.dir === 'rtl' ? '→ ' : '← ') + UIT[L][5], 'pgback'); back.type = 'button'; back.onclick = () => go(null);
+            c.append(back, el('h2', icons[pg] + ' ' + t[pg], 'dtitle'), el('p', s[0] + ' · ' + u.depts[s[1]], 'pgwho'));
+            if (pg === 0) {
+                const w = el('div', '', 'card gwrap'), tb = el('table', '', 'gtab'), hr = tb.createTHead().insertRow();
+                const hd = { ku: [['وانە', ''], ['تاقیکرن ١', '٢٠'], ['تاقیکرن ٢', '٢٠'], ['دوماهیک', '٦٠'], ['کۆم', '١٠٠']], ar: [['المادة', ''], ['امتحان ١', '20'], ['امتحان ٢', '20'], ['النهائي', '60'], ['المجموع', '100']], en: [['Subject', ''], ['Exam 1', '20'], ['Exam 2', '20'], ['Final', '60'], ['Total', '100']] }[L];
+                hd.forEach(h => { const th = el('th', h[0]); th.scope = 'col'; if (h[1]) th.append(el('small', h[1])); hr.append(th) });
+                const body = tb.createTBody(); subs.forEach((x, i) => { const r = body.insertRow(), th = el('th', x[k]); th.scope = 'row'; r.append(th);[...mk[i], tot[i]].forEach(v => r.insertCell().textContent = v) });
+                w.append(tb); c.append(w, rows([[t[3], avg]]))
+            }
+            else if (pg === 1) {
+                const days = (ABS[me] || []).flat().sort();
+                const w = el('div', '', 'card gwrap'), tb = el('table', '', 'gtab atab'), hr = tb.createTHead().insertRow();
+                [{ ku: 'بەروار', ar: 'التاريخ', en: 'Date' }[L], { ku: 'ڕۆژ', ar: 'اليوم', en: 'Day' }[L]].forEach(h => { const th = el('th', h); th.scope = 'col'; hr.append(th) });
+                const body = tb.createTBody(); days.forEach(d => { const r = body.insertRow(), [y, m, n] = d.split('-').map(Number); r.insertCell().textContent = '\u2066' + n + '/' + m + '/' + y + '\u2069'; r.insertCell().textContent = WD[L][new Date(Date.UTC(y, m - 1, n)).getUTCDay()] });
+                const ft = tb.createTFoot().insertRow(), th = el('th', { ku: 'کۆمێ ڕۆژان', ar: 'مجموع الأيام', en: 'Total days' }[L]); th.scope = 'row'; ft.append(th); ft.insertCell().textContent = days.length;
+                w.append(tb); c.append(w)
+            }
+            else { const bar = el('progress'); bar.max = s[3]; bar.value = s[4]; bar.setAttribute('aria-label', t[2]); const b = rows([[u.f[3], num(s[3])], [u.f[4], num(s[4])], [u.f[5], num(s[3] - s[4])]]); b.prepend(bar); c.append(b) }
+        }
+        const H = { ku: ['سەرەکی', 'بەشێن خواندنێ', 'ب ژمارە', 'پرسیارەکێ بکە', ['کۆمپیوتەر', 'کارگێری', 'ژمێریاری', 'نەفت و گاز'], ['بەش', 'سالێن خواندنێ', 'سالا دامەزراندنێ', 'قوتابیێن دەرچووی']], ar: ['الرئيسية', 'الأقسام', 'بالأرقام', 'اطرح سؤالاً', ['الحاسوب', 'الإدارة', 'المحاسبة', 'النفط والغاز'], ['أقسام', 'سنوات الدراسة', 'سنة التأسيس', 'خريجون']], en: ['Home', 'Departments', 'In numbers', 'Ask a question', ['Computer', 'Administration', 'Accounting', 'Oil and Gas'], ['Departments', 'Years of study', 'Founded', 'Graduates']] };
+        function home(l) { const h = H[l]; $('t0').textContent = h[0]; $('hd').textContent = h[1]; $('hs').textContent = h[2]; $('cta').textContent = h[3]; h[4].forEach((v, i) => $('d' + i).textContent = v); h[5].forEach((v, i) => $('s' + i).textContent = v); $('t2h').textContent = UI[l].t2; document.querySelectorAll('.call span').forEach(a => a.textContent = { ku: 'تەلەفۆن', ar: 'اتصال', en: 'Call' }[l]); document.querySelectorAll('.wa span').forEach(a => a.textContent = { ku: 'واتساپ', ar: 'واتساب', en: 'WhatsApp' }[l]); $('mapt').textContent = { ku: 'نەخشە', ar: 'الخريطة', en: 'Map' }[l]; $('igt').textContent = { ku: 'ئینستاگرام', ar: 'إنستغرام', en: 'Instagram' }[l]; $('telt').textContent = { ku: 'تەلەفۆن', ar: 'الهاتف', en: 'Phone' }[l]; $('hr').textContent = { ku: 'تۆمارکرن', ar: 'التسجيل', en: 'Registration' }[l]; $('hl').textContent = { ku: 'جهێ پەیمانگەهێ', ar: 'موقع المعهد', en: 'Location' }[l] }
+        const ART = ["<img src=\"dep0.jpg\" width=\"1200\" height=\"670\" alt=\"\">", "<img src=\"dep1.jpg\" width=\"1200\" height=\"670\" alt=\"\">", "<img src=\"dep2.jpg\" width=\"1200\" height=\"670\" alt=\"\">", "<img src=\"dep3.jpg\" width=\"1200\" height=\"670\" alt=\"\">"];
+        const INFO = { "ku": [[["بەشێ کۆمپیوتەری قوتابی فێری تەکنەلۆژیا سەردەمی دکەت، کو ئەڤرۆ د هەمی کاران دا پێدڤییە.", "قوتابی ژ بنەمایان دەست پێ دکەت، و پێنگاڤ ب پێنگاڤ فێری دروستکرنا پرۆگرام و سایتان و چارەکرنا کێشەیێن کۆمپیوتەری دبیت."], ["بنەمایێن کۆمپیوتەر و سیستەمێن کاری", "پرۆگرامکرن و چێکرنا سایتان", "تۆرێن کۆمپیوتەری و ئینتەرنێت", "داتابەیس و رێکخستنا زانیاریان", "پاراستنا زانیاریان", "پرۆگرامێن نڤیسینگەهێ و دیزاینێ"], ["هزرکرنا لۆژیکی", "چارەکرنا کێشەیان", "کارکرن ب تیم"], ["پرۆگرامەر یان دیزاینەرێ سایتان", "تەکنیسیانێ تۆر و کۆمپیوتەران", "داخلکەرێ داتایان", "کارمەندێ IT ل دامەزراوەیان"]], [["بەشێ کارگێریێ قوتابی فێر دکەت کا دامەزراوە و کۆمپانی چاوا دهێنە ب رێڤەبرن.", "قوتابی فێری پلاندانان، رێکخستن، پەیوەندیێ دگەل خەلکی و بڕیاردانێ دبیت."], ["بنەمایێن کارگێریێ", "پلاندانان و رێکخستن", "رێڤەبرنا کارمەندان", "بازارگەری (مارکێتینگ)", "پەیوەندی و نڤیسینێن فەرمی", "بنەمایێن ئابووریێ"], ["سەرکردایەتی", "ئاخفتن و پەیوەندی", "رێکخستنا دەمی"], ["کارمەندێ کارگێریێ", "سکرتێر و رێکخەر", "کارمەندێ مارکێتینگ و فرۆتنێ", "دەستپێکرنا پرۆژەیێ خۆ"]], [["بەشێ ژمێریاریێ قوتابی فێر دکەت کا پارە و حسابێن دامەزراوەیان چاوا دهێنە تۆمارکرن و کۆنترۆلکرن.", "هەر کۆمپانی و دوکان و دامەزراوەیەک پێدڤی ب ژمێریارەکێ هەیە."], ["بنەمایێن ژمێریاریێ", "تۆمارکرنا حسابان و دەفتەران", "راپۆرتێن دارایی", "وردبینی (تەدقیق)", "ژمێریاریا ب کۆمپیوتەری و Excel", "بنەمایێن باج و بودجەیێ"], ["وردی", "کارکرن ب ژماران", "ئەمانەت و رێکخستن"], ["ژمێریار ل کۆمپانیان", "کارمەندێ بانکێ", "خەزنەدار", "هاریکارێ وردبینی"]], [["بەشێ نەفت و گازێ قوتابی ب پیشەسازیەکا گرنگ یا هەرێما کوردستانێ دەتە ناسین.", "قوتابی فێر دبیت کا نەفت و گاز چاوا دهێنە دەرئێخستن، پاقژکرن و ڤەگوهاستن، دگەل پێگیریێ ب سەلامەتیێ."], ["بنەمایێن جیۆلۆجیایێ", "کیمیا و فیزیایا نەفتێ", "قۆلان و دەرئێخستن", "پالاوتن و پالاوگەه", "ئامێر و پەمپ و بۆریان", "سەلامەتی و پاراستنا ژینگەهێ"], ["پێگیری ب سەلامەتیێ", "کارێ مەیدانی", "کارکرن ب تیم"], ["تەکنیسیان ل کۆمپانیێن نەفتێ", "کارمەندێ پالاوگەهێ", "کارمەندێ سەلامەتیێ", "کارمەندێ تاقیگەهێ"]]], "ar": [[["يعرّف قسم الحاسوب الطالب على التكنولوجيا الحديثة التي أصبحت ضرورية في كل عمل.", "يبدأ الطالب من الأساسيات ثم يتعلم خطوة بخطوة بناء البرامج والمواقع وحل مشكلات الحاسوب."], ["أساسيات الحاسوب وأنظمة التشغيل", "البرمجة وتصميم المواقع", "شبكات الحاسوب والإنترنت", "قواعد البيانات وتنظيم المعلومات", "أمن المعلومات", "برامج المكتب والتصميم"], ["التفكير المنطقي", "حل المشكلات", "العمل الجماعي"], ["مبرمج أو مصمم مواقع", "فني شبكات وحاسوب", "مدخل بيانات", "موظف تقنية معلومات"]], [["يعلّم قسم الإدارة الطالب كيف تُدار المؤسسات والشركات.", "يتعلم الطالب التخطيط والتنظيم والتواصل مع الناس واتخاذ القرار."], ["مبادئ الإدارة", "التخطيط والتنظيم", "إدارة الموارد البشرية", "التسويق", "المراسلات الرسمية", "مبادئ الاقتصاد"], ["القيادة", "التواصل", "تنظيم الوقت"], ["موظف إداري", "سكرتير ومنسق", "موظف تسويق ومبيعات", "إطلاق مشروع خاص"]], [["يعلّم قسم المحاسبة الطالب كيف تُسجَّل أموال وحسابات المؤسسات وتُراقَب.", "كل شركة ومتجر ومؤسسة تحتاج إلى محاسب."], ["مبادئ المحاسبة", "مسك الدفاتر", "التقارير المالية", "التدقيق", "المحاسبة بالحاسوب وExcel", "مبادئ الضريبة والموازنة"], ["الدقة", "التعامل مع الأرقام", "الأمانة والتنظيم"], ["محاسب في الشركات", "موظف مصرف", "أمين صندوق", "مساعد مدقق"]], [["يعرّف قسم النفط والغاز الطالب على صناعة مهمة في إقليم كوردستان.", "يتعلم الطالب كيف يُستخرج النفط والغاز ويُكرَّر ويُنقل، مع الالتزام بالسلامة."], ["مبادئ الجيولوجيا", "كيمياء وفيزياء النفط", "الحفر والإنتاج", "التكرير والمصافي", "المعدات والمضخات والأنابيب", "السلامة وحماية البيئة"], ["الالتزام بالسلامة", "العمل الميداني", "العمل الجماعي"], ["فني في شركات النفط", "موظف مصفى", "موظف سلامة", "موظف مختبر"]]], "en": [[["The Computer department introduces students to modern technology, now needed in almost every job.", "Students start with the basics and move step by step to building programs and websites and solving computer problems."], ["Computer basics and operating systems", "Programming and web design", "Computer networks and the internet", "Databases and organising information", "Information security", "Office and design software"], ["Logical thinking", "Problem solving", "Teamwork"], ["Programmer or web designer", "Network and computer technician", "Data entry clerk", "IT staff member"]], [["The Administration department teaches how organisations and companies are run.", "Students learn planning, organising, working with people and making decisions."], ["Principles of management", "Planning and organising", "Human resources", "Marketing", "Official correspondence", "Basic economics"], ["Leadership", "Communication", "Time management"], ["Administrative officer", "Secretary or coordinator", "Marketing and sales staff", "Starting your own business"]], [["The Accounting department teaches how money and accounts are recorded and checked.", "Every company, shop and organisation needs an accountant."], ["Principles of accounting", "Bookkeeping", "Financial reports", "Auditing", "Computer accounting and Excel", "Basics of tax and budgets"], ["Accuracy", "Working with numbers", "Honesty and order"], ["Company accountant", "Bank employee", "Cashier", "Assistant auditor"]], [["The Oil and Gas department introduces an important industry in the Kurdistan Region.", "Students learn how oil and gas are produced, refined and transported, with close attention to safety."], ["Basic geology", "Petroleum chemistry and physics", "Drilling and production", "Refining and refineries", "Equipment, pumps and pipelines", "Safety and environmental protection"], ["Safety awareness", "Field work", "Teamwork"], ["Technician at oil companies", "Refinery staff", "Safety officer", "Laboratory staff"]]] };
+        const UIT = { "ku": ["ل سەر بەشی", "تو دێ چ خوینی", "شیانێن کو پەیدا دکەی", "دەلیڤێن کاری", "زێدەتر بزانە", "زڤرین", "پرسیار ژ تۆمارێ بکە", "٥ سال · دبلۆم", "زانیاریێن گشتی نە. وانێن فەرمی ل رێڤەبەرێ تۆمارێ بپرسە."], "ar": ["عن القسم", "ماذا ستدرس", "المهارات التي تكتسبها", "فرص العمل", "اعرف أكثر", "رجوع", "اسأل التسجيل", "5 سنوات · دبلوم", "معلومات عامة. اسأل مسؤول التسجيل عن المواد الرسمية."], "en": ["About", "What you will study", "Skills you build", "Where you could work", "Learn more", "Back", "Contact registration", "5 years · Diploma", "General information. Ask the registration office for the official subjects."] };
+        let dep = -1, opener = null;
+        function el(t, x, c) { const e = document.createElement(t); if (x) e.textContent = x; if (c) e.className = c; return e }
+        function list(t, c) { const u = el('ul', '', c); t.forEach(x => u.append(el('li', x))); return u }
+        function absPage(o, t) {
+            const s = STU[me], k = IX[L] - 1, b = $('dbody'); o.dir = UI[L].dir; $('dart').textContent = '';
+            b.append(el('h2', '📅 ' + ST[L][1], 'dtitle'), el('p', s[0] + ' · ' + UI[L].depts[s[1]]), el('span', { ku: 'کۆمێ غیابان: ', ar: 'مجموع الغيابات: ', en: 'Total absences: ' }[L] + s[2], 'badge'));
+            const u = el('ul', '', 'alist'); SUB[s[1]].forEach((x, i) => { const li = el('li'); li.append(el('span', x[k]), el('b', String(MK[me][i][1]))); u.append(li) }); b.append(u)
+        }
+        function showDep() { const t = UIT[L]; document.querySelectorAll('.dep .more').forEach(m => m.textContent = t[4]); const o = $('dview'); o.hidden = dep < 0; document.body.style.overflow = dep < 0 ? '' : 'hidden'; if (dep < 0) return; if (dep === 'abs') { absPage(o, t); return } const d = INFO[L][dep]; o.dir = UI[L].dir; $('dart').innerHTML = ART[dep].replace(/(id="|url\(#)([gr]\d)/g, '$1d$2'); $('dback').textContent = t[5]; const b = $('dbody'); b.textContent = ''; b.append(el('h2', H[L][4][dep], 'dtitle'), el('span', t[7], 'badge'), el('h3', t[0])); d[0].forEach(p => b.append(el('p', p))); b.append(el('h3', t[1]), list(d[1], 'learn'), el('h3', t[2]), list(d[2], 'chips'), el('h3', t[3]), list(d[3], 'jobs'), el('p', t[8], 'note')); const c = el('button', t[6], 'go wide'); c.onclick = () => { dep = -1; showDep(); tab(0); $('hr').scrollIntoView({ block: 'start' }) }; b.append(c) }
+        function closeDep() { dep = -1; showDep(); if (opener) opener.focus() }
+        document.querySelectorAll('.dep').forEach((b, i) => { b.querySelector('.pic').innerHTML = ART[i]; b.onclick = () => { opener = b; dep = i; showDep(); $('dview').scrollTop = 0; $('dback').focus() } });
+        $('dback').onclick = closeDep; addEventListener('keydown', e => { if (e.key === 'Escape' && dep !== -1) closeDep() });
+        document.querySelectorAll('button.tel').forEach(b => b.onclick = () => { const o = b.nextElementSibling, open = o.hidden; document.querySelectorAll('.opts').forEach(x => { x.hidden = true; x.previousElementSibling.setAttribute('aria-expanded', false) }); o.hidden = !open; b.setAttribute('aria-expanded', open) });
+        const CP = { ku: ['ژمارە هاتە کۆپیکرن. ئەگەر تەلەفۆن ڤەنەبوو، د تەلەفۆنێ دا پەیست بکە.', 'تبلا خۆ ل سەر ژمارێ بگرە و کۆپی بکە.'], ar: ['تم نسخ الرقم. إذا لم يفتح الهاتف، الصقه في تطبيق الاتصال.', 'اضغط مطولاً على الرقم وانسخه.'], en: ['Number copied. If the phone does not open, paste it into your dialer.', 'Press and hold the number to copy it.'] };
+        document.querySelectorAll('.call').forEach(a => a.addEventListener('click', () => { const o = a.parentElement, num = a.getAttribute('href').replace('tel:+964', '0'); let n = o.querySelector('.note'); if (!n) { n = document.createElement('p'); n.className = 'note'; n.style.cssText = 'grid-column:1/-1;margin:0;text-align:center'; n.setAttribute('role', 'status'); o.append(n) } const no = () => { n.textContent = CP[L][1]; const r = document.createRange(); r.selectNodeContents(o.previousElementSibling); getSelection().removeAllRanges(); getSelection().addRange(r) }; try { navigator.clipboard.writeText(num).then(() => n.textContent = CP[L][0], no) } catch (e) { no() } }));
+        $('play').onclick = () => { const v = document.querySelector('#home video'); v.controls = true; $('play').hidden = true; v.play().catch(() => { }) };
+        $('telb').onclick = () => $('hr').scrollIntoView({ block: 'start', behavior: 'smooth' });
+        const thm = $('thm'); function theme(d) { document.documentElement.classList.toggle('dk', d); thm.setAttribute('aria-checked', d); thm.setAttribute('aria-label', 'Dark mode') }
+        let saved = null; try { saved = localStorage.getItem('zpin-theme') } catch (e) { }
+        theme(saved === 'dark');
+        thm.onclick = () => { const d = !document.documentElement.classList.contains('dk'); theme(d); try { localStorage.setItem('zpin-theme', d ? 'dark' : 'light') } catch (e) { } };
+        function lang(l) { L = l; const u = UI[l]; document.documentElement.lang = l === 'ku' ? 'ku-Arab' : l; document.querySelector('.wrap').dir = u.dir; for (const k of ['sub', 't1', 't2', 'send', 'enter', 'hint']) $(k).textContent = u[k]; $('q').placeholder = u.ph; $('code').placeholder = u.code; $('nm').placeholder = u.f[0]; document.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l)); $('log').textContent = ''; msg(u.hi); $('chips').textContent = ''; home(l); showDep(); QA.forEach((q, i) => { const b = document.createElement('button'); b.textContent = q[IX[l]][0]; b.onclick = () => ask(i); $('chips').append(b) }); card() }
+        function tab(n) { ['home', 'chat', 'stu'].forEach((id, i) => { $(id).hidden = n !== i; $('flyer').hidden = n !== 0; $('t' + i).setAttribute('aria-pressed', n === i) }); scrollTo(0, 0) }
+        $('t0').onclick = () => tab(0); $('cta').onclick = () => tab(1); $('t1').onclick = () => tab(1); $('t2').onclick = () => tab(2);
+        document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => lang(b.dataset.l));
+        // لینکا Web app یا AI.gs ل ناڤبەرا دوو ' ' دانە
+        const AI_URL = '';  
+        let sampleP = null, hist = [], busy = false;
+        if (window.claude && window.claude.use) sampleP = window.claude.use('sample');
+        const LN = { ku: 'Badini Kurdish (Kurmanji of Duhok and Zakho) in Arabic script', ar: 'Arabic', en: 'English' };
+        $('f').onsubmit = async e => {
+            e.preventDefault(); const s = $('q').value.trim(); if (!s || busy) return; $('q').value = ''; busy = true; $('send').disabled = true;
+            const i = find(s); msg(s, true); msg('…'); const d = $('log').lastChild;
+            const local = async () => {
+                d.textContent = findBadiniAnswer(s) || (L !== 'ku' && i >= 0 ? QA[i][IX[L]][1] : null) || NO[L];
+            };
+            try {
+                const ai = sampleP && await sampleP;
+                if (!ai) {
+                    if (!AI_URL) { await local(); return }
+                    const res = await fetch(AI_URL, { method: 'POST', body: JSON.stringify({ q: s, lang: L }), signal: AbortSignal.timeout(30000) }); const j = await res.json(); if (!j.text) throw 0; d.textContent = j.text; return
+                }
+                const facts = QA.map(q => 'Q: ' + q[3][0] + '\nA: ' + q[3][1] + '\nKurdish wording: ' + q[1][1]).join('\n');
+                const sys = 'You are the assistant of ZPIN, Zakho Private Institute. Reply in the language of the question; if unclear, use ' + LN[L] + '. Keep it short. For anything about the institute use only the facts below. If the facts do not cover it (fees, percentages, dates), say you do not know and suggest the registration office or Instagram @zakho.institute. Never invent institute facts. Study questions you may answer from general knowledge. For any question not about the institute or studying, answer only: ' + NO[L] + ' You have no access to any student record.\n\nFACTS\n' + facts;
+                const turns = hist.slice(-6);
+                const r = await ai([{ role: 'user', content: sys }, { role: 'assistant', content: 'OK' }, ...turns, { role: 'user', content: s }], { cache: false, onText: ({ text }) => { d.textContent = text; $('log').scrollTop = 1e9 } });
+                d.textContent = r.text; hist.push({ role: 'user', content: s }, { role: 'assistant', content: r.text })
+            }
+            catch (err) { await local() }
+            finally { busy = false; $('send').disabled = false; $('log').scrollTop = 1e9 }
+        };
+        $('lf').onsubmit = e => { e.preventDefault(); const c = $('code').value.trim().replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)); if (STU[c] && norm(STU[c][0]) === norm($('nm').value.trim())) { me = c; $('hint').textContent = UI[L].hint; card() } else $('hint').textContent = UI[L].bad };
+        lang('ku'); tab(0); setTimeout(build, 300);
+        let sp = null;
+        const SP = {
+            ku: {
+                rows1: [['ماوێ خواندنێ', '٥ سال'], ['باوەڕنامە', 'دبلۆم، باوەڕپێکری ژ وەزارەتا پەروەردێ'], ['مەرجێ تۆمارکرنێ', 'باوەڕناما پۆلا ٩'], ['تەمەن', 'چ مەرج نینە'], ['دەوام', 'سپێدە و ئێڤاری (٤:٠٠ – ٨:٣٠)'], ['ماوێ وانەیێ', '٤٠ خولەک، وانێن دمج ١ دەمژمێر'], ['پشتی دەرچوونێ', 'بەردەوامبوون ل زانکۆ و پەیمانگەهێن بلند ل دویڤ مەرجێن وەرگرتنێ']],
+                rows2: [['دامەزراندن', 'سالا خواندنێ ٢٠١٩–٢٠٢٠'], ['رەزامەندی', 'وەزارەتا پەروەردێ'], ['جهـ', 'زاخۆ'], ['بەش', 'کۆمپیوتەر، کارگێری، ژمێریاری، نەفت و گاز']],
+                head: ['سالا دەرچوونێ', 'قوتابی'], total: 'کۆم'
+            },
+            ar: {
+                rows1: [['مدة الدراسة', '5 سنوات'], ['الشهادة', 'دبلوم معترف به من وزارة التربية'], ['شرط التسجيل', 'شهادة الصف التاسع'], ['العمر', 'لا يوجد شرط'], ['الدوام', 'صباحي ومسائي (4:00 – 8:30)'], ['مدة الدرس', '40 دقيقة، ودروس الدمج ساعة'], ['بعد التخرج', 'مواصلة الدراسة في الجامعات والمعاهد العليا حسب شروط القبول']],
+                rows2: [['التأسيس', 'العام الدراسي 2019–2020'], ['الموافقة', 'وزارة التربية'], ['الموقع', 'زاخو'], ['الأقسام', 'الحاسوب، الإدارة، المحاسبة، النفط والغاز']],
+                head: ['سنة التخرج', 'الطلاب'], total: 'المجموع'
+            },
+            en: {
+                rows1: [['Length of study', '5 years'], ['Certificate', 'Diploma recognised by the Ministry of Education'], ['To register', 'Grade 9 certificate'], ['Age', 'No limit'], ['Shifts', 'Morning and evening (4:00 – 8:30)'], ['Lesson length', '40 minutes, combined lessons 1 hour'], ['After graduating', 'Continue at universities and higher institutes, subject to admission rules']],
+                rows2: [['Founded', '2019–2020 academic year'], ['Approval', 'Ministry of Education'], ['Location', 'Zakho'], ['Departments', 'Computer, Administration, Accounting, Oil and Gas']],
+                head: ['Graduation year', 'Students'], total: 'Total'
+            }
+        };
+        const stp = el('div', '', 'stp'); $('home').append(stp);
+        const stiles = [0, 1, 2, 3].map(i => $('s' + i).parentNode);
+        function stat() {
+            const h = $('home'); stp.textContent = '';[...h.children].forEach(x => { if (x !== stp) x.style.display = sp === null ? '' : 'none' }); $('flyer').hidden = h.hidden || sp !== null;
+            stiles.forEach(x => x.querySelector('.more').textContent = UIT[L][4]); if (sp === null) return;
+            const t = SP[L], back = el('button', (UI[L].dir === 'rtl' ? '→ ' : '← ') + UIT[L][5], 'pgback'); back.type = 'button';
+            back.onclick = () => { const i = sp; sp = null; stat(); stiles[i].scrollIntoView({ block: 'center' }); stiles[i].focus({ preventScroll: true }) };
+            stp.append(back, el('h2', H[L][5][sp], 'dtitle'));
+            if (sp === 3) {
+                const w = el('div', '', 'card gwrap'), tb = el('table', '', 'gtab atab'), hr = tb.createTHead().insertRow(); t.head.forEach(v => { const th = el('th', v); th.scope = 'col'; hr.append(th) });
+                const body = tb.createTBody();[['2023–2024', 97], ['2024–2025', 83]].forEach(r => { const tr = body.insertRow(); r.forEach(v => tr.insertCell().textContent = '\u2066' + v + '\u2069') });
+                const ft = tb.createTFoot().insertRow(), th = el('th', t.total); th.scope = 'row'; ft.append(th); ft.insertCell().textContent = '180'; w.append(tb); stp.append(w)
+            }
+            else { const b = el('div', '', 'card sbody'); (sp === 1 ? t.rows1 : t.rows2).forEach(r => { const p = el('div', '', 'srow strow'); p.append(el('span', r[0]), el('b', r[1])); b.append(p) }); stp.append(b) }
+            const back2 = stp.querySelector('.pgback'); back2.focus({ preventScroll: true })
+        }
+        stiles.forEach((x, i) => {
+            x.classList.add('stat'); x.setAttribute('role', 'button'); x.tabIndex = 0; x.append(el('span', '', 'more'));
+            x.onclick = () => { if (i === 0) { $('hd').scrollIntoView({ behavior: 'smooth', block: 'start' }); return } sp = i; stat(); window.scrollTo(0, 0) };
+            x.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); x.click() } }
+        });
+        const tabBase = tab; tab = n => { if (sp !== null) { sp = null; stat() } tabBase(n) };
+        const homeBase = home; home = l => { homeBase(l); stat() };
+        stat();
+    </script>
+</body>
+
+</html>
